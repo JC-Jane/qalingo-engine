@@ -76,11 +76,9 @@
 		</dependency>
 
 		<!-- Hoteia libs -->
-		<dependency>
-			<groupId>org.hoteia.tools</groupId>
-			<artifactId>rich-snippets-mapping</artifactId>
-		</dependency>
-		
+		<!-- rich-snippets-mapping removed: dead 2016 artifact (Hoteia repo gone).
+		     Replaced by local stub org.hoteia.tools.richsnippets.mapping.datavocabulary.pojo.ReviewDataVocabularyPojo. -->
+
 		<!-- Spring framework -->
 		<dependency>
 			<groupId>org.springframework</groupId>
@@ -188,10 +186,8 @@
 		</dependency>
 		
 		<!-- User agent filter dependencies -->
-		<dependency>
-			<groupId>net.sourceforge.wurfl</groupId>
-			<artifactId>wurfl</artifactId>
-		</dependency>
+		<!-- wurfl removed: dead 2016 artifact (net.sourceforge.wurfl:wurfl:1.4.2 pulled from Central).
+		     Replaced by local stubs under net.sourceforge.wurfl.core (Device/WURFLManager/WURFLHolder). -->
 
         <!-- Dozer Bean Mapping -->
         <dependency>
@@ -221,6 +217,14 @@
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
+			<!-- itext 2.1.7.js2 is a dead JasperReports iText fork (sourceforge repo gone) and is
+			     unused by this module's source; exclude it so resolution succeeds. -->
+			<exclusions>
+				<exclusion>
+					<groupId>com.lowagie</groupId>
+					<artifactId>itext</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
             
 		<!-- JACKSON Libs : XML -->
